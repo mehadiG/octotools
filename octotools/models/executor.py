@@ -4,7 +4,8 @@ import re
 from typing import Dict, Any, List
 from datetime import datetime
 
-from octotools.engine.openai import ChatOpenAI 
+from octotools.engine.openai import ChatOpenAI
+from octotools.engine.gemini import ChatGemini
 from octotools.models.formatters import ToolCommand
 
 import signal
@@ -128,7 +129,10 @@ Reason: The command should process multiple items in a single execution, not sep
 Remember: Your <command> field MUST be valid Python code including any necessary data preparation steps and one or more `execution = tool.execute(` calls, without any additional explanatory text. The format `execution = tool.execute` must be strictly followed, and the last line must begin with `execution = tool.execute` to capture the final output.
 """
 
-        llm_generate_tool_command = ChatOpenAI(model_string=self.llm_engine_name, is_multimodal=False)
+        if self.llm_engine_name.startswith("gemini"):
+            llm_generate_tool_command = ChatGemini(model_string=self.llm_engine_name, is_multimodal=False)
+        else:
+            llm_generate_tool_command = ChatOpenAI(model_string=self.llm_engine_name, is_multimodal=False)
         tool_command = llm_generate_tool_command(prompt_generate_tool_command, response_format=ToolCommand)
 
         return tool_command
