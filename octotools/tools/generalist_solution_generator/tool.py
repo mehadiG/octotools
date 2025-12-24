@@ -1,6 +1,7 @@
 import os
 from octotools.tools.base import BaseTool
 from octotools.engine.openai import ChatOpenAI
+from octotools.engine.gemini import ChatGemini
 
 class Generalist_Solution_Generator_Tool(BaseTool):
     require_llm_engine = True
@@ -52,7 +53,11 @@ class Generalist_Solution_Generator_Tool(BaseTool):
 
         print(f"\nInitializing Generalist Tool with model: {self.model_string}")
         multimodal = True if image else False
-        llm_engine = ChatOpenAI(model_string=self.model_string, is_multimodal=multimodal)
+
+        if "gemini" in self.model_string.lower():
+            llm_engine = ChatGemini(model_string=self.model_string, is_multimodal=multimodal)
+        else:
+            llm_engine = ChatOpenAI(model_string=self.model_string, is_multimodal=multimodal)
 
         try:
             input_data = [prompt]

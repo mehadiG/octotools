@@ -90,6 +90,9 @@ Make `.env` file, and set `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `GOOGLE_CX`, etc. 
 # Used for GPT-4o-powered tools
 OPENAI_API_KEY=<your-api-key-here>
 
+# Used for Gemini-powered tools
+GEMINI_API_KEY=<your-api-key-here>
+
 # Used for the Google Search tool
 GOOGLE_API_KEY=<your-api-key-here>
 GOOGLE_CX=<your-cx-here>
