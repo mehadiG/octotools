@@ -13,7 +13,7 @@ except:
 
 from tasks.utils import ResultAnalyzer
 
-from octotools.engine.openai import ChatOpenAI
+from octotools.engine.factory import get_engine
 
 # Demos (pids = 852,  104,  824,  506,  540) from MathVista
 demo_prompt = """
@@ -220,9 +220,9 @@ if __name__ == "__main__":
         print(f"# {arg}: {value}")
     print("#"*50)
 
-    # Initialize OpenAI engine
-    local_llm_engine = ChatOpenAI(model_string="gpt-4o-mini", is_multimodal=False, enable_cache=True)
-    print(f"\nLocal OpenAI engine {local_llm_engine.model_string} initialized.\n")
+    # Initialize LLM engine
+    local_llm_engine = get_engine(model_string="gpt-4o-mini", is_multimodal=False, enable_cache=True)
+    print(f"\nLocal LLM engine {local_llm_engine.model_string} initialized.\n")
 
     # Load the benchmark data
     with open(args.data_file, 'r') as f:
