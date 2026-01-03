@@ -5,7 +5,7 @@ import argparse
 import tqdm
 
 from pydantic import BaseModel
-from octotools.engine.openai import ChatOpenAI
+from octotools.engine.factory import get_engine
 
 from tasks.utils import ResultAnalyzer
 
@@ -16,12 +16,12 @@ class AnswerVerification(BaseModel):
 class BinaryAnswerVerification(BaseModel):
     true_false: bool
 
-from octotools.engine.openai import ChatOpenAI
+from octotools.engine.factory import get_engine
 
 class ResultScorer:
     def __init__(self, llm_engine=None):
-        self.llm_engine = llm_engine or ChatOpenAI(model_string="gpt-4o-mini", is_multimodal=False, enable_cache=True)
-        print(f"\nLocal OpenAI engine {self.llm_engine.model_string} initialized.\n")
+        self.llm_engine = llm_engine or get_engine(model_string="gpt-4o-mini", is_multimodal=False, enable_cache=True)
+        print(f"\nLocal LLM engine {self.llm_engine.model_string} initialized.\n")
 
     def answer_verification(self, response, correct_answer):
         query_prompt = f"""
