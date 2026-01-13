@@ -1,6 +1,7 @@
 import os
 from octotools.tools.base import BaseTool
 from octotools.engine.openai import ChatOpenAI
+from octotools.engine.gemini import ChatGemini
 
 class Image_Captioner_Tool(BaseTool):
     require_llm_engine = True
@@ -30,7 +31,10 @@ class Image_Captioner_Tool(BaseTool):
             },
         )
         print(f"\nInitializing Image Captioner Tool with model: {model_string}")
-        self.llm_engine = ChatOpenAI(model_string=model_string, is_multimodal=True) if model_string else None
+        if model_string and "gemini" in model_string.lower():
+            self.llm_engine = ChatGemini(model_string=model_string, is_multimodal=True)
+        else:
+            self.llm_engine = ChatOpenAI(model_string=model_string, is_multimodal=True) if model_string else None
 
     def execute(self, image, prompt="Describe this image in detail."):
         try:

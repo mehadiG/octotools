@@ -9,6 +9,7 @@ import contextlib
 import threading
 from octotools.tools.base import BaseTool
 from octotools.engine.openai import ChatOpenAI
+from octotools.engine.gemini import ChatGemini
 
 import signal
 from contextlib import contextmanager
@@ -101,7 +102,10 @@ class Python_Code_Generator_Tool(BaseTool):
             }
         )
         print(f"\nInitializing Python_Code_Generator_Tool with model_string: {model_string}")
-        self.llm_engine = ChatOpenAI(model_string=model_string, is_multimodal=False) if model_string else None
+        if model_string and "gemini" in model_string.lower():
+            self.llm_engine = ChatGemini(model_string=model_string, is_multimodal=False)
+        else:
+            self.llm_engine = ChatOpenAI(model_string=model_string, is_multimodal=False) if model_string else None
 
     @staticmethod
     def preprocess_code(code):
